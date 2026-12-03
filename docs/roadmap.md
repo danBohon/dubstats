@@ -41,7 +41,8 @@ Phase 3 overlaps Phase 2 on purpose: the recap needs only Phase 1 data, and it h
 Goal: a repo with a design system, a data model, and a working Sleeper ingestion script before any screens exist.
 
 - [x] Pick the working name and grab a domain
-- [ ] Repo setup: Next.js + TypeScript, Postgres, Prisma or Drizzle, Tailwind, deploy preview on Vercel
+- [ ] Repo setup: Next.js + TypeScript, Postgres on Neon, Drizzle, Tailwind, deploy preview on Vercel
+- [ ] Modern Web Guidance agent skills installed, with a Baseline target set (lands right before Design system v1)
 - [ ] Design system v1: tokens (color, type, spacing, radius), badge rarity tiers, core components (see Design system)
 - [ ] Data model v1 (see System design)
 - [ ] Sleeper ingestion spike: given a username, walk every league and every prior season (`previous_league_id`), pull rosters, matchups, playoffs, and standings into Postgres
