@@ -146,6 +146,7 @@ Not thought through. Here so they aren't lost.
 - React Native app once the web version proves people want it; home screen widgets for your week's record
 - Commissioner tools: generate a league's end-of-season awards page
 - Monetization, only if it pops off: a premium tier for extra recap cards, custom badge frames, or ad-free; league-level purchase for a league history page
+- Evaluate migrating lint/format/hooks to Vite+ (around mid-2027, once CI and real tests exist). See ADR-0002
 
 ## Landing page (marketing site)
 

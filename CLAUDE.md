@@ -15,6 +15,9 @@ Working agreement for this repo. Read this before doing anything.
 - `fixtures/sleeper/` — real Sleeper API responses snapshotted from Dan's leagues. Use these for tests and for learning the data shapes before guessing.
 - `.github/PULL_REQUEST_TEMPLATE.md` — every PR follows it.
 - Sleeper API reference: https://docs.sleeper.com — read the real docs before writing client code.
+- `AGENTS.md` — version-specific Next.js rules for coding agents, written and maintained by `next dev`. Imported here so Claude Code always reads it:
+
+@AGENTS.md
 
 ## Why this project is built differently
 
