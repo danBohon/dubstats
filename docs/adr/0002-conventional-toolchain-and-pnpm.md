@@ -1,6 +1,6 @@
 # ADR-0002: Use ESLint, Prettier, Husky, and pnpm instead of Vite+
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-02
 - **Concept:** [Project setup and tooling](../concepts.md#L9)
 
@@ -24,7 +24,7 @@ Corepack was rejected as the way to install pnpm because Node 25+ no longer bund
 
 ## Decision
 
-_Dan to rewrite in his own words._ Draft: ESLint, Prettier, Husky, and lint-staged, with pnpm. The tooling should be the same thing I'll meet at work, and I want to have wired each piece myself before letting a tool like Vite+ hide it. pnpm because its strictness turns a phantom dependency into an immediate error instead of a broken build months later.
+ESLint, Prettier, Husky, and lint-staged, with pnpm. The tooling should be the same thing I'll meet at work, and I want to have wired each piece myself before letting a tool like Vite+ hide it. pnpm because its strictness turns a phantom dependency into an immediate error instead of a broken build months later.
 
 ## Consequences
 
