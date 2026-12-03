@@ -1,0 +1,7 @@
+# Generated or vendored: formatting these creates noise, not value.
+pnpm-lock.yaml
+.next/
+next-env.d.ts
+
+# Snapshotted Sleeper API responses are byte-for-byte what the API returned.
+fixtures/

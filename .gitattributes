@@ -1,0 +1,8 @@
+# Normalize line endings: LF in the repo and in working copies on every OS,
+# so Windows checkouts, Linux CI, and Prettier all agree.
+* text=auto eol=lf
+
+# Binary files: never touch.
+*.ico binary
+*.png binary
+*.jpg binary

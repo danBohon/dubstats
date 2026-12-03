@@ -6,21 +6,21 @@ Phases refer to `roadmap.md`.
 
 ## Phase 0 — Foundation
 
-- [ ] **Project setup and tooling** — ESLint, Prettier, strict tsconfig, Husky pre-commit. *Why: a consistent baseline removes a whole class of review comments.*
-- [ ] **Environment config** — typed, validated env vars (Zod) with a `.env.example`. *Why: fail at startup, not at 2am.*
-- [ ] **Design tokens** — CSS variables and Tailwind config generated from one source of truth. *Why: one place to change the look.*
-- [ ] **Relational schema design** — normalization, foreign keys, indexes, raw vs derived tables. *Why: the data model is the hardest thing to change later.*
-- [ ] **Migrations** — forward-only, reviewed, run in CI against a fresh DB. *Why: schema changes should be as safe as code changes.* <a id="migrations"></a>
-- [ ] **External API clients** — a typed client with Zod-validated responses, retries, and rate limiting. *Why: you don't control Sleeper's API; validate what comes in.* <a id="api-client"></a>
-- [ ] **Retries and backoff** — exponential backoff with jitter on transient failures. *Why: networks fail; naive retries make it worse.* <a id="retries"></a>
+- [ ] **Project setup and tooling** — ESLint, Prettier, strict tsconfig, Husky pre-commit. _Why: a consistent baseline removes a whole class of review comments._
+- [ ] **Environment config** — typed, validated env vars (Zod) with a `.env.example`. _Why: fail at startup, not at 2am._
+- [ ] **Design tokens** — CSS variables and Tailwind config generated from one source of truth. _Why: one place to change the look._
+- [ ] **Relational schema design** — normalization, foreign keys, indexes, raw vs derived tables. _Why: the data model is the hardest thing to change later._
+- [ ] **Migrations** — forward-only, reviewed, run in CI against a fresh DB. _Why: schema changes should be as safe as code changes._ <a id="migrations"></a>
+- [ ] **External API clients** — a typed client with Zod-validated responses, retries, and rate limiting. _Why: you don't control Sleeper's API; validate what comes in._ <a id="api-client"></a>
+- [ ] **Retries and backoff** — exponential backoff with jitter on transient failures. _Why: networks fail; naive retries make it worse._ <a id="retries"></a>
 - [ ] **CI pipeline** — GitHub Actions running lint, typecheck, test, and build on every push.
 
 ## Phase 1 — MVP
 
-- [ ] **Authentication and sessions** — how sessions, cookies, and CSRF work even when a provider handles it. *Why: you should know what Clerk is doing for you.*
+- [ ] **Authentication and sessions** — how sessions, cookies, and CSRF work even when a provider handles it. _Why: you should know what Clerk is doing for you._
 - [ ] **Authorization** — a user can only read their own data; enforced in queries, not just UI.
 - [ ] **Background jobs** — long-running imports outside the request cycle, with progress reporting. <a id="jobs"></a>
-- [ ] **Idempotency** — a job that runs twice produces the same result (upsert, not insert). *Why: queues retry.* <a id="idempotency"></a>
+- [ ] **Idempotency** — a job that runs twice produces the same result (upsert, not insert). _Why: queues retry._ <a id="idempotency"></a>
 - [ ] **Data normalization** — mapping Sleeper's shapes onto your domain model; handling missing and malformed data.
 - [ ] **Materialized aggregates** — precomputing `CareerStat` vs computing on read; when each is right. <a id="aggregates"></a>
 - [ ] **Pure functions and the testing pyramid** — stats and achievement logic as pure functions with exhaustive unit tests; thin integration tests at the edges. <a id="testing"></a>
@@ -66,13 +66,13 @@ Phases refer to `roadmap.md`.
 
 Add once the codebase has real tests and CI, so automated changes have a safety net. Teach mode still applies: automation reviews and suggests, Dan decides and merges.
 
-- [ ] **Automated PR review** — Claude reviews every PR in CI (e.g. Claude Code's GitHub Action) and comments on bugs, missing tests, and standards drift. Dan compares its findings against his own review. *Why: learn what an automated reviewer catches well and what it misses.*
-- [ ] **Agent permissions and guardrails** — least-privilege tokens, no access to production secrets, required human approval before merge. *Why: an agent with write access is a new attack surface.*
-- [ ] **Issue-to-PR auto-fixes** — label a small bug issue and have an agent open a fix PR with a failing test first, then the fix. Limited to a `good-first-fix` label. *Why: the test-first requirement is what makes an automated fix trustworthy.*
-- [ ] **Dependency updates** — Renovate or Dependabot, grouped weekly, auto-merged only for patch versions with green CI. *Why: supply-chain hygiene without the chore.*
-- [ ] **Generated release notes and changelog** — from conventional commits. *Why: this is the payoff for writing good commit messages.*
-- [ ] **Flaky test and failure triage** — when CI fails, an agent summarizes the likely cause in the PR. *Why: shortens the debug loop without hiding the failure.*
-- [ ] **Evaluating the automation** — track how many AI review comments were useful vs noise, and turn off what doesn't earn its keep. *Why: automation is a feature with its own cost.*
+- [ ] **Automated PR review** — Claude reviews every PR in CI (e.g. Claude Code's GitHub Action) and comments on bugs, missing tests, and standards drift. Dan compares its findings against his own review. _Why: learn what an automated reviewer catches well and what it misses._
+- [ ] **Agent permissions and guardrails** — least-privilege tokens, no access to production secrets, required human approval before merge. _Why: an agent with write access is a new attack surface._
+- [ ] **Issue-to-PR auto-fixes** — label a small bug issue and have an agent open a fix PR with a failing test first, then the fix. Limited to a `good-first-fix` label. _Why: the test-first requirement is what makes an automated fix trustworthy._
+- [ ] **Dependency updates** — Renovate or Dependabot, grouped weekly, auto-merged only for patch versions with green CI. _Why: supply-chain hygiene without the chore._
+- [ ] **Generated release notes and changelog** — from conventional commits. _Why: this is the payoff for writing good commit messages._
+- [ ] **Flaky test and failure triage** — when CI fails, an agent summarizes the likely cause in the PR. _Why: shortens the debug loop without hiding the failure._
+- [ ] **Evaluating the automation** — track how many AI review comments were useful vs noise, and turn off what doesn't earn its keep. _Why: automation is a feature with its own cost._
 
 ## Always on
 

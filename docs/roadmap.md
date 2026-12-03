@@ -14,14 +14,14 @@ Dub Stats (dubstats.com / dubstats.app) is a career profile for the fantasy foot
 
 ## At a glance
 
-| Phase | Window |
-| --- | --- |
-| 0 — Foundation | Oct 7 – Oct 20, 2026 |
-| 1 — MVP career dashboard | Oct 21 – Nov 15 |
-| 1.5 — Sunday rooting guide | Nov 1 – Nov 22 (overlaps 1 and 2) |
-| 2 — Social | Nov 16 – Dec 15 |
-| 3 — Yearly recap | Build Dec 1 – Dec 28, ship Jan 5, 2027 |
-| 4 — More platforms and feed | Jan – Aug 2027 |
+| Phase                       | Window                                 |
+| --------------------------- | -------------------------------------- |
+| 0 — Foundation              | Oct 7 – Oct 20, 2026                   |
+| 1 — MVP career dashboard    | Oct 21 – Nov 15                        |
+| 1.5 — Sunday rooting guide  | Nov 1 – Nov 22 (overlaps 1 and 2)      |
+| 2 — Social                  | Nov 16 – Dec 15                        |
+| 3 — Yearly recap            | Build Dec 1 – Dec 28, ship Jan 5, 2027 |
+| 4 — More platforms and feed | Jan – Aug 2027                         |
 
 Phase 3 overlaps Phase 2 on purpose: the recap needs only Phase 1 data, and it has a hard date the social features don't.
 
@@ -41,7 +41,8 @@ Phase 3 overlaps Phase 2 on purpose: the recap needs only Phase 1 data, and it h
 Goal: a repo with a design system, a data model, and a working Sleeper ingestion script before any screens exist.
 
 - [x] Pick the working name and grab a domain
-- [ ] Repo setup: Next.js + TypeScript, Postgres, Prisma or Drizzle, Tailwind, deploy preview on Vercel
+- [ ] Repo setup: Next.js + TypeScript, Postgres on Neon, Drizzle, Tailwind, deploy preview on Vercel
+- [ ] Modern Web Guidance agent skills installed, with a Baseline target set (lands right before Design system v1)
 - [ ] Design system v1: tokens (color, type, spacing, radius), badge rarity tiers, core components (see Design system)
 - [ ] Data model v1 (see System design)
 - [ ] Sleeper ingestion spike: given a username, walk every league and every prior season (`previous_league_id`), pull rosters, matchups, playoffs, and standings into Postgres
@@ -146,6 +147,7 @@ Not thought through. Here so they aren't lost.
 - React Native app once the web version proves people want it; home screen widgets for your week's record
 - Commissioner tools: generate a league's end-of-season awards page
 - Monetization, only if it pops off: a premium tier for extra recap cards, custom badge frames, or ad-free; league-level purchase for a league history page
+- Evaluate migrating lint/format/hooks to Vite+ (around mid-2027, once CI and real tests exist). See ADR-0002
 
 ## Landing page (marketing site)
 
@@ -175,13 +177,13 @@ Build it in code from day one, not in Figma first. You design well and the app i
 
 **Rarity tiers** (each gets a frame color, a glow, and a label):
 
-| Tier | Share of eligible users | Treatment |
-| --- | --- | --- |
-| Common | > 25% | Flat, neutral frame |
-| Uncommon | 10–25% | Colored frame |
-| Rare | 3–10% | Metallic frame, subtle glow |
-| Epic | 1–3% | Animated frame on hover |
-| Legendary | < 1% | Full-bleed treatment, shown by default in trophy case |
+| Tier      | Share of eligible users | Treatment                                             |
+| --------- | ----------------------- | ----------------------------------------------------- |
+| Common    | > 25%                   | Flat, neutral frame                                   |
+| Uncommon  | 10–25%                  | Colored frame                                         |
+| Rare      | 3–10%                   | Metallic frame, subtle glow                           |
+| Epic      | 1–3%                    | Animated frame on hover                               |
+| Legendary | < 1%                    | Full-bleed treatment, shown by default in trophy case |
 
 **Core components for Phase 1:** stat block (big number + label + delta), record pill (W-L-T), badge (five tiers × earned/locked states), badge grid, league row, season switcher, career card (the shareable image, rendered server-side), progress bar, empty state, import progress stepper, avatar with flair slot, hover/long-press card.
 
@@ -193,21 +195,21 @@ A monolith on Next.js with Postgres and a background job queue. Boring on purpos
 
 **Stack recommendation**
 
-| Layer | Choice | Why |
-| --- | --- | --- |
-| App | Next.js (App Router) + TypeScript | Landing page, app, and API routes in one deploy; you know it |
-| Styling | Tailwind + CSS variables | Tokens from the design system map directly |
-| Database | Postgres on Neon | Relational data, free tier, DB branching pairs with Vercel preview deploys |
-| ORM | Drizzle | Typed schema, lighter than Prisma, SQL-forward (better for the schema/migrations refresher) |
-| Auth | Clerk | Fastest to ship; Auth.js rejected as too much setup for the pace (concepts.md still covers what Clerk does under the hood) |
-| Jobs | Inngest | Imports and weekly re-syncs run outside the request; retries for free |
-| Image render | Satori / `@vercel/og` | Career cards and recap cards as PNGs from React |
-| Hosting | Vercel | Preview deploys per branch |
-| Analytics | PostHog | Events, funnels, session replay on the free tier |
+| Layer        | Choice                            | Why                                                                                                                        |
+| ------------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| App          | Next.js (App Router) + TypeScript | Landing page, app, and API routes in one deploy; you know it                                                               |
+| Styling      | Tailwind + CSS variables          | Tokens from the design system map directly                                                                                 |
+| Database     | Postgres on Neon                  | Relational data, free tier, DB branching pairs with Vercel preview deploys                                                 |
+| ORM          | Drizzle                           | Typed schema, lighter than Prisma, SQL-forward (better for the schema/migrations refresher)                                |
+| Auth         | Clerk                             | Fastest to ship; Auth.js rejected as too much setup for the pace (concepts.md still covers what Clerk does under the hood) |
+| Jobs         | Inngest                           | Imports and weekly re-syncs run outside the request; retries for free                                                      |
+| Image render | Satori / `@vercel/og`             | Career cards and recap cards as PNGs from React                                                                            |
+| Hosting      | Vercel                            | Preview deploys per branch                                                                                                 |
+| Analytics    | PostHog                           | Events, funnels, session replay on the free tier                                                                           |
 
 **Data model v1**
 
-Separate *what the platform says* from *what the app derives*. Raw platform data is cached as-is; computed stats and achievements are rebuilt from it so a rule change can be replayed over history.
+Separate _what the platform says_ from _what the app derives_. Raw platform data is cached as-is; computed stats and achievements are rebuilt from it so a rule change can be replayed over history.
 
 - `User` — your account
 - `PlatformAccount` — a User's identity on one platform (Sleeper user ID today; Yahoo/ESPN later). One User can have several
@@ -243,23 +245,23 @@ Rarity = earned count ÷ eligible count per badge, recomputed nightly. "Eligible
 
 Fifteen badges for launch: a mix of cross-league (only this app can award), single-league, career, and shame. Tiers are guesses until rarity data exists.
 
-| Badge | Rule | Scope | Guess tier |
-| --- | --- | --- | --- |
-| Clean Sweep | Won every matchup in every league (2+ leagues) in one week | Week | Rare |
-| Multiverse Champ | Won titles in 2+ leagues in the same season | Season | Legendary |
-| Iron Manager | Set a full valid lineup every week in every league all season | Season | Uncommon |
-| Perfect Season | Undefeated regular season in one league | Season | Legendary |
-| Champion | Won a league title | Season | Uncommon |
-| Dynasty | Won the same league 3+ times | Career | Epic |
-| Weekly High | Highest score in your league that week | Week | Common |
-| Median Machine | Beat the league median every week of a regular season | Season | Rare |
-| Comeback Kid | Won a matchup after trailing by 30+ going into Monday night | Week | Rare |
-| Century Club | 100 career wins across all leagues | Career | Uncommon |
-| Veteran | 5+ seasons played | Career | Common |
-| Juggler | Played in 4+ leagues in one season | Season | Uncommon |
-| Bridesmaid | Lost the championship 3+ times | Career | Rare |
-| Heartbreak | Lost a matchup by less than 1 point | Week | Uncommon |
-| Toilet Bowl King | Finished last in 2+ leagues in the same season | Season | Rare |
+| Badge            | Rule                                                          | Scope  | Guess tier |
+| ---------------- | ------------------------------------------------------------- | ------ | ---------- |
+| Clean Sweep      | Won every matchup in every league (2+ leagues) in one week    | Week   | Rare       |
+| Multiverse Champ | Won titles in 2+ leagues in the same season                   | Season | Legendary  |
+| Iron Manager     | Set a full valid lineup every week in every league all season | Season | Uncommon   |
+| Perfect Season   | Undefeated regular season in one league                       | Season | Legendary  |
+| Champion         | Won a league title                                            | Season | Uncommon   |
+| Dynasty          | Won the same league 3+ times                                  | Career | Epic       |
+| Weekly High      | Highest score in your league that week                        | Week   | Common     |
+| Median Machine   | Beat the league median every week of a regular season         | Season | Rare       |
+| Comeback Kid     | Won a matchup after trailing by 30+ going into Monday night   | Week   | Rare       |
+| Century Club     | 100 career wins across all leagues                            | Career | Uncommon   |
+| Veteran          | 5+ seasons played                                             | Career | Common     |
+| Juggler          | Played in 4+ leagues in one season                            | Season | Uncommon   |
+| Bridesmaid       | Lost the championship 3+ times                                | Career | Rare       |
+| Heartbreak       | Lost a matchup by less than 1 point                           | Week   | Uncommon   |
+| Toilet Bowl King | Finished last in 2+ leagues in the same season                | Season | Rare       |
 
 Every earned badge stores where it happened (league, season, week) so the badge detail can say "Week 9, 2024, The Bad Place League" and link to the matchup.
 
@@ -267,7 +269,7 @@ Every earned badge stores where it happened (league, season, week) so the badge 
 
 - [x] **Name and domain.** Needs to work as a verb in a group chat ("check my \_\_\_"). Shortlist before Phase 0 ends
 - [x] **Visual direction:** game-profile. Decided Oct 2026; see Design system section
-- [x] **Auth:** Clerk. Auth.js would have been the deeper refresher but costs too much setup time at this pace (decided Oct 2026). Still open: should linking Sleeper *be* the sign-up, with email added later?
+- [x] **Auth:** Clerk. Auth.js would have been the deeper refresher but costs too much setup time at this pace (decided Oct 2026). Still open: should linking Sleeper _be_ the sign-up, with email added later?
 - [ ] **Rarity seeding:** hide percentages until N users, or seed by importing a large sample of public Sleeper leagues? Seeding gives real numbers on day one but means storing data for people who never signed up
 - [ ] **Co-managed teams:** Sleeper allows co-owners. Who gets the win?
 - [ ] **Leagues the user left mid-chain:** count seasons they played, or only completed ones?
